@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>My Savings Tracker</title>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="sidebar-container">
+        <div class="info-box">
+            <h3>Target Savings Goal</h3>
+            <div class="input-container">
+                <span class="peso-fixed">₱</span>
+                <input type="text" id="goal-amount" placeholder="" oninput="formatGoalInput(this)">
+            </div>
+        </div>
+        <div class="info-box">
+            <h3>Total Amount Saved</h3>
+            <div class="progress-container">
+                <div class="image-mask" id="progressMask">
+                    <img src="wedding.png" class="wedding-img">
+                </div>
+                <h1 id="total">₱0</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="fuggler-box"><img src="fuggler1.png" alt="Fuggler"></div>
+        <h1>MY SAVINGS TRACKER</h1>
+        
+        <div class="header-inputs">
+            <div class="input-field-wrapper">
+                <label for="goal-name">Saving for:</label>
+                <input type="text" id="goal-name" placeholder="Emergency Fund" onchange="saveMetaData()">
+            </div>
+            <div class="input-field-wrapper">
+                <label for="target-date">Target Date:</label>
+                <input type="date" id="target-date" onchange="saveMetaData()">
+            </div>
+        </div>
+
+        <div id="savings-table"></div>
+        
+        <div class="footer-controls">
+            <input type="date" id="date-input">
+            <input type="number" id="amount-input" placeholder="Amount (PHP)">
+            <button onclick="addEntry()" class="add-btn">+ Add New Entry</button>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <h3>Weekly Savings Consistency</h3>
+        <canvas id="savingsChart"></canvas>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

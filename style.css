@@ -1,0 +1,80 @@
+/* --- Global Reset & Page Layout --- */
+body { background-color: #fffafb; font-family: sans-serif; padding: 20px; margin: 0; }
+.page-wrapper { display: flex; justify-content: center; gap: 20px; align-items: flex-start; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+
+/* --- Sidebar --- */
+.sidebar-container { display: flex; flex-direction: column; gap: 20px; width: 220px; }
+.info-box { background: white; padding: 15px; border-radius: 15px; border: 2px solid #ffcdd2; text-align: center; }
+
+/* --- Fixed Peso Input Container --- */
+.input-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 0 10px;
+    background-color: white;
+    height: 45px;
+}
+.peso-fixed {
+    color: #d81b60;
+    font-weight: bold;
+    margin-right: 5px;
+    font-size: 16px;
+    user-select: none;
+}
+.input-container input {
+    border: none;
+    outline: none;
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+/* --- Total Saved (Image Reveal) --- */
+.progress-container { margin-top: 10px; }
+.image-mask { 
+    width: 150px; height: 150px; border-radius: 50%; margin: 10px auto; overflow: hidden; background: #eee;
+    mask-image: conic-gradient(#000 var(--progress, 0%), transparent var(--progress, 0%)); 
+    -webkit-mask-image: conic-gradient(#000 var(--progress, 0%), transparent var(--progress, 0%)); 
+}
+.wedding-img { width: 150px; height: 150px; object-fit: cover; }
+
+/* --- Main Tracker (Center) --- */
+.main-container { width: 500px; padding: 30px; background: white; border: 2px solid #ffcdd2; border-radius: 15px; display: flex; flex-direction: column; min-height: 550px; }
+h1 { color: #d81b60; text-align: center; margin-top: 0; margin-bottom: 20px; }
+.fuggler-box { display: flex; justify-content: center; margin-bottom: 20px; }
+.fuggler-box img { width: 120px; }
+
+/* Form Elements */
+.header-inputs { display: flex; gap: 15px; margin-bottom: 15px; }
+.input-field-wrapper { display: flex; flex-direction: column; width: 100%; }
+.input-field-wrapper label { font-size: 14px; font-weight: bold; margin-bottom: 5px; color: #333; }
+input { width: 100%; padding: 10px; border: 1px solid #ffcdd2; border-radius: 8px; box-sizing: border-box; margin-bottom: 10px; }
+#goal-name { border: 1px solid #ffcdd2 !important; }
+
+/* Table & Buttons */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 5px; }
+th, td { padding: 10px; text-align: center; border-bottom: 1px solid #ffcdd2; }
+th { background-color: #fce4ec; color: #d81b60; font-weight: bold; }
+td button { width: 35px; height: 35px; margin: 0 2px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+td button:first-child { background-color: #27ae60; color: white; }
+td button:last-child { background-color: #d81b60; color: white; }
+
+.footer-controls { margin-top: auto; display: flex; flex-direction: column; gap: 5px; padding-top: 10px; }
+.add-btn { background-color: #27ae60; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+/* --- Chart --- */
+.chart-container { width: 300px; padding: 20px; background: white; border: 2px solid #ffcdd2; border-radius: 15px; }
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 850px) {
+    .page-wrapper { flex-direction: column; align-items: center; padding: 10px; }
+    .sidebar-container, .main-container, .chart-container { width: 100%; max-width: 500px; min-height: auto; }
+    h1 { font-size: 24px; }
+    th, td { padding: 8px; font-size: 14px; }
+    td button { width: 30px; height: 30px; font-size: 14px; }
+}
